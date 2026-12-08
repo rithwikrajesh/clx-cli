@@ -1,31 +1,92 @@
 #stopping elements
-stp = ['%','^','*','**',"(",')','-','+','/']
-no = ['1','2','3','4','5','6','7','8','9','0']
+stp = ['%','^','*','**',"(",')','-','+','/','x']
+no = ['1','2','3','4','5','6','7','8','9','0','.']
 
-#global result
-res = 0
 
 def parser(exp):
-    #Going to make new logic for parser
-    pass
+    for i in exp: 
+        if i in stp:
+            st = 1
+            break
+        else: 
+            st = 0
+    if st == 0:
+        return exp
+    else: 
+        #Going to make new logic for parser
+        #let exp = 55x333/55
+        new_exp = exp
+    
+
+        no_op = 0
+        for i in exp:
+            if i in stp:
+                no_op+=1
+
+        #for i in range (no_op):
+        cur = checker(new_exp)
+        res = evaluater(cur)
+        #print('res',str(res))
+
+        c=0
+        for i in new_exp:
+            if i in stp:
+                c+=1
+
+        new_cur = ''
+        for i in cur:
+            new_cur += i
+            cur = new_cur
+
+        if c !=0:   
+            new_exp=new_exp.replace(cur,str(res))
+        #print(new_exp)
+        
+
+        return parser(new_exp)
+
+
+
+
 
 def error(exp):
     pass
-    #print(exp)
-    #print("There's something wrong with your expression!")
+    print(exp)
+    print("There's something wrong with your expression!")
 
 def checker(exp):
     #checks if the given expresssion is computable 
-    inst = exp.index('%','^','*','**',"(",')','-','+','/')
+    
+    ss = bs = 0
+    a = b = o = ''
+    for i in exp:
+        #until i changes list identity add i to a
+        if i in no and ss == 0:
+            a+=i
+        elif i in stp and bs ==0:
+            o+=i
+            ss = 1
+        elif i in no:
+            b+=i
+            bs+= 1
+        else:
+            break
+        
+    '''print('a',a)
+    print('o',o)
+    print('b',b)'''
+    return [a,o,b]
+        
 
 
 
 
 def evaluater(exp):
-    x = int(exp[0])
-    y = int(exp[-1])
+    x = float(exp[0])
+    y = float(exp[-1])
     op = exp[1]
-    if op == '*':
+
+    if op == '*' or op == 'x':
         return x*y
     elif op == '+':
         return x+y
@@ -49,7 +110,7 @@ def main():
 
     exp = input(">>>")
 
-    print(parser(exp))
+    print(">>>Solution:",parser(exp))
     
 
 if __name__ == "__main__":
