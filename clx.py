@@ -47,6 +47,59 @@ def parser(exp):
 
 
 
+def master(exp):
+    if not( stp_check(exp) ):
+        return exp
+    
+    elif not( para_check(exp) ):#if it doesn't have any paras, then return the solution
+        return parser(exp)
+        print("yello")
+    
+    else:
+        #if it does have paras, isolate the exp inside the para...
+        #5*(3+(14/7)) -> 5*(3 + 2) -> 5*5
+
+        fp = bp =fpt= 0
+        new_exp = ''
+        for i in exp:
+            if i == '(':
+                #start para sequence
+                fp +=1
+                fpt+=1
+            elif i == ')':
+                fp -=1
+                bp+=1
+            if fpt == bp and fpt>0:
+                break
+            elif fp > 0 :#and not(fp==1 and bp ==0) :
+                new_exp+=i
+                #print(new_exp)
+        new_exp = new_exp[1:]
+        '''new_exp = new
+        #isolates inner para in new_exp
+        #print("new_exp:",new_exp)'''
+        res = master(new_exp)
+        exp = exp.replace('('+new_exp+(')'),res)
+        return master(exp)
+        
+
+
+
+def stp_check(exp):
+    st = False
+    for i in exp:
+        if i in stp:
+            st = True
+            break
+    return st
+
+
+def para_check(exp):
+    st = False
+    for i in exp:
+        if i =='(':
+            st = True
+    return st
 
 
 def error(exp):
@@ -110,7 +163,7 @@ def main():
 
     exp = input(">>>")
 
-    print(">>>Solution:",parser(exp))
+    print(">>>Solution:",master(exp))
     
 
 if __name__ == "__main__":
