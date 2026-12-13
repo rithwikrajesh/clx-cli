@@ -1,7 +1,7 @@
 import postfix
 
 #stopping elements
-stp = ['%','^','*','**',"(",')','-','+','/','x']
+stp = ['%','^','*',"(",')','-','+','/','x']
 no = ['1','2','3','4','5','6','7','8','9','0','.']
 4.0
 def master(exp):
@@ -40,10 +40,15 @@ def master(exp):
 
 def stp_check(exp):
     st = False
-    for i in exp[1:]:
-        if i in stp:
+    count = 0
+    for i in range(1,len(exp)):
+        if exp[i] in stp and exp[i-1] not in 'Ee':
             st = True
             break
+    '''for i in exp[1:]:
+        if i in stp:
+            st = True
+            break'''
     return st
 
 
@@ -53,12 +58,6 @@ def para_check(exp):
         if i =='(':
             st = True
     return st
-
-
-def error(exp):
-    pass
-    print(exp)
-    print("There's something wrong with your expression!")
 
 def checker(exp):
     #checks if the given expresssion is computable 
@@ -85,8 +84,11 @@ def tokenizer(exp):
     operator_index = 0
     for i in exp:
         if count >0 and i in stp:
-            operator_index = count
-            break
+            if i in '-+' and exp[count-1] in 'eE':
+                pass
+            else:
+                operator_index = count
+                break
 
         count+=1
     
@@ -130,7 +132,16 @@ def formater(exp):
     
         new_exp = strr
     return new_exp
-    
+
+def error(exp):
+    # check for bp and fp equal number
+    if exp.count('(') != exp.count(')'):
+        return "Mismatched Parentheses"
+     #check if all i is in no stp
+    for i in exp:
+        if i not in no and i not in stp:
+            return "Unknown Symbols"
+        
 
 
 def main():
@@ -140,10 +151,24 @@ def main():
     print("==================================================================")
 
     exp = input(">>>")
-    expp = formater(exp)
-    print(expp)
-    exppp = postfix.bodmas(expp)
-    print(">>>Solution:",master(exppp))
+    any_err = None
+    any_err = error(formater(exp))
+
+    if any_err != None:
+        print(exp)
+        print(any_err)
+    else:
+        try:
+            prob = postfix.bodmas(formater(exp))
+            print(">>>Solution:",master(prob))
+        except ZeroDivisionError:
+            print(exp)
+            print("Cannot divide by zero!")
+        except Exception as e:
+            print('Error Reason:',e)
+
+
+    
     
 
 if __name__ == "__main__":
