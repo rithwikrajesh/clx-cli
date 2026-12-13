@@ -3,59 +3,13 @@ import postfix
 #stopping elements
 stp = ['%','^','*','**',"(",')','-','+','/','x']
 no = ['1','2','3','4','5','6','7','8','9','0','.']
-
-
-def parser(exp):
-    for i in exp: 
-        if i in stp:
-            st = 1
-            break
-        else: 
-            st = 0
-    if st == 0:
-        return exp
-    else: 
-        #Going to make new logic for parser
-        #let exp = 55x333/55
-        new_exp = exp
-    
-
-        no_op = 0
-        for i in exp:
-            if i in stp:
-                no_op+=1
-
-        #for i in range (no_op):
-        cur = checker(new_exp)
-        res = evaluater(cur)
-        #print('res',str(res))
-
-        c=0
-        for i in new_exp:
-            if i in stp:
-                c+=1
-
-        new_cur = ''
-        for i in cur:
-            new_cur += i
-            cur = new_cur
-
-        if c !=0:
-            new_exp=new_exp.replace(cur,str(res))
-        #print(new_exp)
-        
-
-        return parser(new_exp)
-
-
-
+4.0
 def master(exp):
     if not( stp_check(exp) ):
         return exp
     
     elif not( para_check(exp) ):#if it doesn't have any paras, then return the solution
-        return parser(exp)
-        print("yello")
+        return str(evaluater(tokenizer(exp)))
     
     else:
         #if it does have paras, isolate the exp inside the para...
@@ -86,7 +40,7 @@ def master(exp):
 
 def stp_check(exp):
     st = False
-    for i in exp:
+    for i in exp[1:]:
         if i in stp:
             st = True
             break
@@ -123,11 +77,25 @@ def checker(exp):
             bs+= 1
         else:
             break
-        
-    '''print('a',a)
-    print('o',o)
-    print('b',b)'''
+
     return [a,o,b]
+
+def tokenizer(exp):
+    count = 0
+    operator_index = 0
+    for i in exp:
+        if count >0 and i in stp:
+            operator_index = count
+            break
+
+        count+=1
+    
+    a = exp[:operator_index]
+    o = exp[operator_index:operator_index+1]
+    b = exp[operator_index+1:]
+
+    return [a,o,b]
+        
         
 
 
