@@ -1,3 +1,5 @@
+import postfix
+
 #stopping elements
 stp = ['%','^','*','**',"(",')','-','+','/','x']
 no = ['1','2','3','4','5','6','7','8','9','0','.']
@@ -38,7 +40,7 @@ def parser(exp):
             new_cur += i
             cur = new_cur
 
-        if c !=0:   
+        if c !=0:
             new_exp=new_exp.replace(cur,str(res))
         #print(new_exp)
         
@@ -81,9 +83,6 @@ def master(exp):
         res = master(new_exp)
         exp = exp.replace('('+new_exp+(')'),res)
         return master(exp)
-        
-
-
 
 def stp_check(exp):
     st = False
@@ -152,7 +151,18 @@ def evaluater(exp):
     else:
         return x/y
 
-
+def formater(exp):
+    new_exp = strr = ''
+    for i in exp:
+        if i != ' ':
+            new_exp+=i
+    if new_exp[0] !='(' and new_exp[-1] !=')':
+        new_exp+=')'
+        strr = '('+new_exp
+    
+        new_exp = strr
+    return new_exp
+    
 
 
 def main():
@@ -162,8 +172,10 @@ def main():
     print("==================================================================")
 
     exp = input(">>>")
-
-    print(">>>Solution:",master(exp))
+    expp = formater(exp)
+    print(expp)
+    exppp = postfix.bodmas(expp)
+    print(">>>Solution:",master(exppp))
     
 
 if __name__ == "__main__":
