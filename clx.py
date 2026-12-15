@@ -1,14 +1,17 @@
+#code to add brackets at proper places to maintain bodmas structure
 import postfix
 
-#stopping elements
+#defined elements/tokens
 stp = ['%','^','*',"(",')','-','+','/','x']
 no = ['1','2','3','4','5','6','7','8','9','0','.']
-4.0
+
+#it uses recursion to find the innermost bracket () pair and replaces that pair with its answer
 def master(exp):
     if not( stp_check(exp) ):
         return exp
-    
-    elif not( para_check(exp) ):#if it doesn't have any paras, then return the solution
+
+    #if it doesn't have any paras, then return the solution
+    elif not( para_check(exp) ):
         return str(evaluater(tokenizer(exp)))
     
     else:
@@ -27,63 +30,42 @@ def master(exp):
                 bp+=1
             if fpt == bp and fpt>0:
                 break
-            elif fp > 0 :#and not(fp==1 and bp ==0) :
+            #and not(fp==1 and bp ==0) :
+            elif fp > 0 :
                 new_exp+=i
-                #print(new_exp)
+                
         new_exp = new_exp[1:]
-        '''new_exp = new
-        #isolates inner para in new_exp
-        #print("new_exp:",new_exp)'''
+        
         res = master(new_exp)
         exp = exp.replace('('+new_exp+(')'),res)
         return master(exp)
 
 def stp_check(exp):
+    #checks if the given expression has any operators left in it
     st = False
-    count = 0
     for i in range(1,len(exp)):
+        #ignores e-05, (scientfic notation)
         if exp[i] in stp and exp[i-1] not in 'Ee':
             st = True
             break
-    '''for i in exp[1:]:
-        if i in stp:
-            st = True
-            break'''
     return st
 
 
 def para_check(exp):
+    #checks if there are any parentheses in the given expression
     st = False
     for i in exp:
         if i =='(':
             st = True
     return st
 
-def checker(exp):
-    #checks if the given expresssion is computable 
-    
-    ss = bs = 0
-    a = b = o = ''
-    for i in exp:
-        #until i changes list identity add i to a
-        if i in no and ss == 0:
-            a+=i
-        elif i in stp and bs ==0:
-            o+=i
-            ss = 1
-        elif i in no:
-            b+=i
-            bs+= 1
-        else:
-            break
-
-    return [a,o,b]
-
 def tokenizer(exp):
+    #tokenizes the given expression into number, operator, number
     count = 0
     operator_index = 0
     for i in exp:
         if count >0 and i in stp:
+            #accounts for scientific notation
             if i in '-+' and exp[count-1] in 'eE':
                 pass
             else:
@@ -98,12 +80,8 @@ def tokenizer(exp):
 
     return [a,o,b]
         
-        
-
-
-
-
 def evaluater(exp):
+    #returns the evaulated result of the given numbers and operator
     x = float(exp[0])
     y = float(exp[-1])
     op = exp[1]
@@ -114,14 +92,15 @@ def evaluater(exp):
         return x+y
     elif op == '-':
         return x-y
-    elif op == '**' or op =="^":
+    elif op =="^":
         return x**y
     elif op == '%':
         return x%y
     else:
         return x/y
 
-def formater(exp):
+def formatter(exp):
+    #removes all white spaces and adds a starting and ending bracket if not there
     new_exp = strr = ''
     for i in exp:
         if i != ' ':
@@ -134,10 +113,10 @@ def formater(exp):
     return new_exp
 
 def error(exp):
-    # check for bp and fp equal number
+    # check for backward_para and forward_para equal number
     if exp.count('(') != exp.count(')'):
         return "Mismatched Parentheses"
-     #check if all i is in no stp
+    #check if all elements are known
     for i in exp:
         if i not in no and i not in stp:
             return "Unknown Symbols"
@@ -152,14 +131,15 @@ def main():
 
     exp = input(">>>")
     any_err = None
-    any_err = error(formater(exp))
+    any_err = error(formatter(exp))
 
     if any_err != None:
         print(exp)
         print(any_err)
+
     else:
         try:
-            prob = postfix.bodmas(formater(exp))
+            prob = postfix.bodmas(formatter(exp))
             print(">>>Solution:",master(prob))
         except ZeroDivisionError:
             print(exp)
