@@ -1,15 +1,31 @@
 # clx-cli
-A basic calculator that works in the command terminal. The user should input an expression like 3+(4*3)/9 and the calculator will follow bodmas and ouptut the result. 
+## What is this?
+clx-cli is a calculator that runs in your command terminal. The user inputs an expression like 3+(4*3)/9 and the calculator will output the result. 
 
-The calculator first directs the expresion (exp) to a parsing functino which identifies any parantheses block and evaulates them first using recursion logic. Then it updates the exp string and evaulates the rest of the exp.
+## Instructions to use
+The calculator understands these operators: %,^,*,(,),-,+,/,x
+Go ahead and type in that big math expression you've been holding on to!
 
-The calculator is able to understand these symbols: %,^,*,**,(,),-,+,/
+## About the code
+The program first directs the given expression into a formatter function which removes all whitespaces and adds an ending and starting parentheses. It then pushes the expression into the bodmas function which uses postfix logic to place brackets inside the expression in a way that simply following the precedency of the brackets, achieves bodmas order. The master function finds the innermost parentheses () pair and replaces that with the corresponding result. It uses recursion to succesfully solve all parentheses pairs until there are none left. 
 
-This was the first logic that hit my head and I decided to go with it as it would also help me revise recursive functions.
+Initially, I had this bi"g parser function that evaualted expressions from left to right. My next steps were to make a new function which physically (or digitally!) rerranges the operand and operators so as to make it follow bodmas (pemdas). That would've been kind of difficult to implement and fortunately, I learnt about postfix notation. Using the logic from postfix, I added a function that packs two operands and an operator into a bracket () following the precedency of operators. The master function (which I had already coded) was the final piece of the puzzle as it is literally about solving the innermost bracket () and moving outwards. 
 
-I used Gemini only to help me with the git commands to commit and push (I forgot them). All code is written by me.
+One of the biggest issues I faced in this project was on how to distinguish between the subtraction sign (eg. 10-4) and the unary negative sign (eg. -9). With the power of my new tokenizer that problem was fixed as it dynamically accounted for the - sign by checking what was before and after it.
 
-23/11/26
-Currently the calculator is able to compute an expression accurately (doesn't follow bodmas though!), provided that the final sum at any stage the result of an operation is not a 2 digit number, ie, you you give 6+7+3 it will go into an error because currently the logic checks only for a digit, operand, digit before evaulating and cannot handle 2 digits then an operand as it would go into error state.  
-24/11/26
-Made a new branch to test out some new parsing logic.
+## Tech Used
+Language: Python 3.11.15
+Dependencies: None
+
+## Installation Guide
+
+## AI Usage
+I used AI to create good edge-case test expressions, to verify its answers, to learn how postfix works and to learn how to internally parse and incorporate scientific notation into the expresssion logic. 
+
+
+## Clips
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+
+
